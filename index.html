@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux Hardware Assistant</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#182230;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:900px;margin:35px auto;padding:0 16px}
+header{margin-bottom:20px}h1{font-size:27px;margin:0 0 7px}.sub{color:#667085}
+.panel{background:white;border:1px solid #e3e8ef;border-radius:16px;box-shadow:0 8px 28px #172b4d0d;overflow:hidden}
+#chat{height:55vh;min-height:360px;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:88%;padding:13px 15px;border-radius:13px;line-height:1.55;white-space:pre-wrap}
+.user{align-self:flex-end;background:#e8f1ff}.bot{align-self:flex-start;background:#f2f4f7}
+form{display:flex;gap:10px;padding:14px;border-top:1px solid #e8edf3}
+input{flex:1;min-width:0;padding:14px;border:1px solid #d0d5dd;border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;background:#175cd3;color:white;padding:0 22px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}.examples{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.examples button{background:white;color:#344054;border:1px solid #d0d5dd;padding:9px 12px;font-weight:500}
+.foot{font-size:12px;color:#667085;margin:12px 2px}
+@media(max-width:600px){.wrap{margin:20px auto}#chat{height:58vh;padding:14px}.msg{max-width:96%}form{padding:10px}button{padding:0 15px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>Linux Hardware Q&A Assistant</h1><div class="sub">Ask questions about your laptop. Answers are based on read-only system inspection.</div></header>
+<div class="examples">
+<button type="button" data-q="How much RAM do I have?">How much RAM?</button>
+<button type="button" data-q="Tell me about my CPU.">CPU details</button>
+<button type="button" data-q="Is my SSD NVMe?">Is my SSD NVMe?</button>
+<button type="button" data-q="What graphics card do I have?">GPU details</button>
+</div>
+<section class="panel"><div id="chat" aria-live="polite">
+<div class="msg bot">Hi! I can inspect your CPU, memory, storage, GPU and Linux system details. What would you like to know?</div>
+</div><form id="form"><input id="question" autocomplete="off" placeholder="Ask: How much RAM is installed?" required><button id="send">Send</button></form></section>
+<div class="foot">Privacy: hardware data is inspected on this machine. If an OpenAI API key is configured, selected inspection results are sent to the model for wording. No arbitrary shell commands are accepted.</div>
+</main>
+<script>
+let sessionId=null;const chat=document.getElementById('chat'),input=document.getElementById('question'),send=document.getElementById('send');
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight;}
+async function ask(q){if(!q.trim())return;add(q,'user');input.value='';send.disabled=true;send.textContent='...';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,session_id:sessionId})});const data=await r.json();sessionId=data.session_id;add(data.answer,'bot');}
+catch(e){add('Unable to contact the local server. Please check that the application is running.','bot');}
+finally{send.disabled=false;send.textContent='Send';input.focus();}}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+</script></body></html>

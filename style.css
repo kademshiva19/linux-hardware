@@ -1,0 +1,145 @@
+
+:root {
+    font-family: Inter, system-ui, Arial, sans-serif;
+    color: #182230;
+    background: #f3f6fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.wrap {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 16px;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 27px;
+    margin: 0 0 7px;
+}
+
+.sub {
+    color: #667085;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e3e8ef;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px #172b4d0d;
+    overflow: hidden;
+}
+
+#chat {
+    height: 55vh;
+    min-height: 360px;
+    overflow: auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.msg {
+    max-width: 88%;
+    padding: 13px 15px;
+    border-radius: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.user {
+    align-self: flex-end;
+    background: #e8f1ff;
+}
+
+.bot {
+    align-self: flex-start;
+    background: #f2f4f7;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+    border-top: 1px solid #e8edf3;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    background: #175cd3;
+    color: white;
+    padding: 0 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+.examples {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+}
+
+.examples button {
+    background: white;
+    color: #344054;
+    border: 1px solid #d0d5dd;
+    padding: 9px 12px;
+    font-weight: 500;
+}
+
+.foot {
+    font-size: 12px;
+    color: #667085;
+    margin: 12px 2px;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    .wrap {
+        margin: 20px auto;
+    }
+
+    #chat {
+        height: 58vh;
+        padding: 14px;
+    }
+
+    .msg {
+        max-width: 96%;
+    }
+
+    form {
+        padding: 10px;
+    }
+
+    button {
+        padding: 0 15px;
+    }
+}
